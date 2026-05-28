@@ -1,0 +1,706 @@
+{
+  "prompt_history": [
+    {
+      "id": "2cea608851774d6bb78cd9971f0f64c5",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "prompt": "",
+      "negative_prompt": "",
+      "style_preset": "",
+      "shot_preset": "",
+      "lighting_preset": "",
+      "camera_preset": "",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-18T02:30:21"
+    },
+    {
+      "id": "f458dc377ca4493ebcdcf42eb8caa72f",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "prompt": "A close-up,low-angle,three-quarter portraitshowcases a beautifulyoungCaucasian woman,20yearsold, with straight,\nmedium-toned skin and model-likefacialfeaturesin a tropical, nighttimeoutdoor environment. Her dark brown hair is\npulled tightlyinto a neat bun, and shegazesslightlytoward thecamera with a sultry,seductiveexpression, resting her\nmanicured fingers against her facein a posethatemphasizes her sharpjawline and defined cheekbones.She displays a\nsculpted nose and full,parted lips,exuding an air ofpoised confidence.She wears a thin-strap black bikinitop with a small\ngold pendant necklace and multiplegold bangleson her right wrist. Her skin isclear and flawless with no visibletattoos,\nbirthmarks,or blemishes, and her chest, neck, and shoulders areuniformlysmooth.The background features blurred,\nlush green palm leaves and a cloudy, deep blue nightsky, illuminated by diffused, ambient artificiallighting with bluetoned accentlightemanatingfrom thelower right.Thislighting highlightsthesubject\u2019sslick,smooth skin texture, with\ndominantcolor tones rangingfrom neutralskin hues and black togold jewelry and deep blue-greens.Theimage appears\nshoton a modern smartphone with a wide aperture, resultingin a soft bokeh and shallow depth offield wherethe\nsubject\u2019sfaceiscrisplyfocused, while background elements are blurred. Theoverall mood issultry, bold, and selfconfident.",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T11:42:39"
+    },
+    {
+      "id": "744431606ec043dbbafca0db85f25a70",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "prompt": "A close-up,low-angle,three-quarter portraitshowcases a beautifulyoungCaucasian woman,20yearsold, with straight,\nmedium-toned skin and model-likefacialfeaturesin a tropical, nighttimeoutdoor environment. Her dark brown hair is\npulled tightlyinto a neat bun, and shegazesslightlytoward thecamera with a sultry,seductiveexpression, resting her\nmanicured fingers against her facein a posethatemphasizes her sharpjawline and defined cheekbones.She displays a\nsculpted nose and full,parted lips,exuding an air ofpoised confidence.She wears a thin-strap black bikinitop with a small\ngold pendant necklace and multiplegold bangleson her right wrist. Her skin isclear and flawless with no visibletattoos,\nbirthmarks,or blemishes, and her chest, neck, and shoulders areuniformlysmooth.The background features blurred,\nlush green palm leaves and a cloudy, deep blue nightsky, illuminated by diffused, ambient artificiallighting with bluetoned accentlightemanatingfrom thelower right.Thislighting highlightsthesubject\u2019sslick,smooth skin texture, with\ndominantcolor tones rangingfrom neutralskin hues and black togold jewelry and deep blue-greens.Theimage appears\nshoton a modern smartphone with a wide aperture, resultingin a soft bokeh and shallow depth offield wherethe\nsubject\u2019sfaceiscrisplyfocused, while background elements are blurred. Theoverall mood issultry, bold, and selfconfident.",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T11:07:26"
+    },
+    {
+      "id": "878e0394450d44829379338f412547db",
+      "action": "expand_prompt",
+      "influencer": "Gianna",
+      "prompt": "A close-up,low-angle,three-quarter portraitshowcases a beautifulyoungCaucasian woman,20yearsold, with straight,\nmedium-toned skin and model-likefacialfeaturesin a tropical, nighttimeoutdoor environment. Her dark brown hair is\npulled tightlyinto a neat bun, and shegazesslightlytoward thecamera with a sultry,seductiveexpression, resting her\nmanicured fingers against her facein a posethatemphasizes her sharpjawline and defined cheekbones.She displays a\nsculpted nose and full,parted lips,exuding an air ofpoised confidence.She wears a thin-strap black bikinitop with a small\ngold pendant necklace and multiplegold bangleson her right wrist. Her skin isclear and flawless with no visibletattoos,\nbirthmarks,or blemishes, and her chest, neck, and shoulders areuniformlysmooth.The background features blurred,\nlush green palm leaves and a cloudy, deep blue nightsky, illuminated by diffused, ambient artificiallighting with bluetoned accentlightemanatingfrom thelower right.Thislighting highlightsthesubject\u2019sslick,smooth skin texture, with\ndominantcolor tones rangingfrom neutralskin hues and black togold jewelry and deep blue-greens.Theimage appears\nshoton a modern smartphone with a wide aperture, resultingin a soft bokeh and shallow depth offield wherethe\nsubject\u2019sfaceiscrisplyfocused, while background elements are blurred. Theoverall mood issultry, bold, and selfconfident.",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T11:07:24"
+    },
+    {
+      "id": "d86df597f3d64049ad4c33b5a57d5a6f",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "prompt": "A close-up,low-angle,three-quarter portraitshowcases a beautifulyoungCaucasian woman,20yearsold, with straight,\nmedium-toned skin and model-likefacialfeaturesin a tropical, nighttimeoutdoor environment. Her dark brown hair is\npulled tightlyinto a neat bun, and shegazesslightlytoward thecamera with a sultry,seductiveexpression, resting her\nmanicured fingers against her facein a posethatemphasizes her sharpjawline and defined cheekbones.She displays a\nsculpted nose and full,parted lips,exuding an air ofpoised confidence.She wears a thin-strap black bikinitop with a small\ngold pendant necklace and multiplegold bangleson her right wrist. Her skin isclear and flawless with no visibletattoos,\nbirthmarks,or blemishes, and her chest, neck, and shoulders areuniformlysmooth.The background features blurred,\nlush green palm leaves and a cloudy, deep blue nightsky, illuminated by diffused, ambient artificiallighting with bluetoned accentlightemanatingfrom thelower right.Thislighting highlightsthesubject\u2019sslick,smooth skin texture, with\ndominantcolor tones rangingfrom neutralskin hues and black togold jewelry and deep blue-greens.Theimage appears\nshoton a modern smartphone with a wide aperture, resultingin a soft bokeh and shallow depth offield wherethe\nsubject\u2019sfaceiscrisplyfocused, while background elements are blurred. Theoverall mood issultry, bold, and selfconfident.",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T11:07:00"
+    },
+    {
+      "id": "c9ea296b757a43fc82e35b253112816e",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "prompt": "A close-up,low-angle,three-quarter portraitshowcases a beautifulyoungCaucasian woman,20yearsold, with straight,\nmedium-toned skin and model-likefacialfeaturesin a tropical, nighttimeoutdoor environment. Her dark brown hair is\npulled tightlyinto a neat bun, and shegazesslightlytoward thecamera with a sultry,seductiveexpression, resting her\nmanicured fingers against her facein a posethatemphasizes her sharpjawline and defined cheekbones.She displays a\nsculpted nose and full,parted lips,exuding an air ofpoised confidence.She wears a thin-strap black bikinitop with a small\ngold pendant necklace and multiplegold bangleson her right wrist. Her skin isclear and flawless with no visibletattoos,\nbirthmarks,or blemishes, and her chest, neck, and shoulders areuniformlysmooth.The background features blurred,\nlush green palm leaves and a cloudy, deep blue nightsky, illuminated by diffused, ambient artificiallighting with bluetoned accentlightemanatingfrom thelower right.Thislighting highlightsthesubject\u2019sslick,smooth skin texture, with\ndominantcolor tones rangingfrom neutralskin hues and black togold jewelry and deep blue-greens.Theimage appears\nshoton a modern smartphone with a wide aperture, resultingin a soft bokeh and shallow depth offield wherethe\nsubject\u2019sfaceiscrisplyfocused, while background elements are blurred.Theoverall mood issultry, bold, and selfconfident.",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T09:55:44"
+    },
+    {
+      "id": "671bf0b134264e3ea76499724b88157e",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "prompt": "A close-up,low-angle,three-quarter portraitshowcases a beautifulyoungCaucasian woman,20yearsold, with straight,\nmedium-toned skin and model-likefacialfeaturesin a tropical, nighttimeoutdoor environment. Her dark brown hair is\npulled tightlyinto a neat bun, and shegazesslightlytoward thecamera with a sultry,seductiveexpression, resting her\nmanicured fingers against her facein a posethatemphasizes her sharpjawline and defined cheekbones.She displays a\nsculpted nose and full,parted lips,exuding an air ofpoised confidence.She wears a thin-strap black bikinitop with a small\ngold pendant necklace and multiplegold bangleson her right wrist. Her skin isclear and flawless with no visibletattoos,\nbirthmarks,or blemishes, and her chest, neck, and shoulders areuniformlysmooth.The background features blurred,\nlush green palm leaves and a cloudy, deep blue nightsky, illuminated by diffused, ambient artificiallighting with bluetoned accentlightemanatingfrom thelower right.Thislighting highlightsthesubject\u2019sslick,smooth skin texture, with\ndominantcolor tones rangingfrom neutralskin hues and black togold jewelry and deep blue-greens.Theimage appears\nshoton a modern smartphone with a wide aperture, resultingin a soft bokeh and shallow depth offield wherethe\nsubject\u2019sfaceiscrisplyfocused, while background elements are blurred.Theoverall mood issultry, bold, and selfconfident.",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T09:55:36"
+    },
+    {
+      "id": "3ebf4356478645be98e9a6a5502b0942",
+      "action": "convert_to_cinematic",
+      "influencer": "Gianna",
+      "prompt": "Create a luxury goth beach reel for Gianna",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": "Cinematic frame of Create a luxury goth beach reel for Gianna, premium editorial atmosphere, controlled soft window, 35mm portrait, rich depth, subtle motion cues",
+      "created_at": "2026-05-13T11:08:56"
+    },
+    {
+      "id": "6814dbbded754c8c9131fd9a5e27a1ad",
+      "action": "expand_prompt",
+      "influencer": "Gianna",
+      "prompt": "Create a luxury goth beach reel for Gianna",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": "Create a luxury goth beach reel for Gianna, refined production details, wardrobe continuity, location intent, visual texture, cinematic mood, soft window, 35mm portrait, clean composition",
+      "created_at": "2026-05-13T11:08:30"
+    },
+    {
+      "id": "8c8b3100b8364977a9aea8bc65111ba0",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "prompt": "Create a luxury goth beach reel for Gianna",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": [
+        "Create a luxury goth beach reel for Gianna, variation 1, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 2, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 3, cinematic styling, soft window, 35mm portrait"
+      ],
+      "created_at": "2026-05-13T11:08:15"
+    },
+    {
+      "id": "a2777a9da50c4d9fae5469bd869b11a4",
+      "action": "convert_to_cinematic",
+      "influencer": "Gianna",
+      "prompt": "Create a luxury goth beach reel for Gianna",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": "Cinematic frame of Create a luxury goth beach reel for Gianna, premium editorial atmosphere, controlled soft window, 35mm portrait, rich depth, subtle motion cues",
+      "created_at": "2026-05-13T11:07:51"
+    },
+    {
+      "id": "cc8b6466da3942b9be4d465b4605a675",
+      "action": "clean_prompt",
+      "influencer": "Gianna",
+      "prompt": "Create a luxury goth beach reel for Gianna",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": "Create a luxury goth beach reel for Gianna",
+      "created_at": "2026-05-13T11:07:49"
+    },
+    {
+      "id": "260fa719a6284d6fb36c82c01443fab5",
+      "action": "expand_prompt",
+      "influencer": "Gianna",
+      "prompt": "Create a luxury goth beach reel for Gianna",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": "Create a luxury goth beach reel for Gianna, refined production details, wardrobe continuity, location intent, visual texture, cinematic mood, soft window, 35mm portrait, clean composition",
+      "created_at": "2026-05-13T11:07:40"
+    },
+    {
+      "id": "4a5353775c3f4f048ef458b00f80ce93",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "prompt": "Create a luxury goth beach reel for Gianna",
+      "negative_prompt": "",
+      "style_preset": "luxury",
+      "shot_preset": "full body",
+      "lighting_preset": "golden hour",
+      "camera_preset": "handheld motion",
+      "result": [
+        "Create a luxury goth beach reel for Gianna, variation 1, luxury styling, golden hour, handheld motion",
+        "Create a luxury goth beach reel for Gianna, variation 2, luxury styling, golden hour, handheld motion",
+        "Create a luxury goth beach reel for Gianna, variation 3, luxury styling, golden hour, handheld motion"
+      ],
+      "created_at": "2026-05-13T11:07:36"
+    },
+    {
+      "id": "9923ebc60d3b4ac5900e62d713eea0f4",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "prompt": "Create a luxury goth beach reel for Gianna",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": [
+        "Create a luxury goth beach reel for Gianna, variation 1, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 2, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 3, cinematic styling, soft window, 35mm portrait"
+      ],
+      "created_at": "2026-05-13T11:07:20"
+    },
+    {
+      "id": "e3ab16fc30524e2ebf3767de26e27111",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "prompt": "Create a luxury goth beach reel for Gianna",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "35mm portrait",
+      "result": [
+        "Create a luxury goth beach reel for Gianna, variation 1, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 2, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 3, cinematic styling, soft window, 35mm portrait"
+      ],
+      "created_at": "2026-05-13T10:59:54"
+    },
+    {
+      "id": "f0db57264f434f5a9279c31c38c5edff",
+      "action": "clean_prompt",
+      "influencer": "Gianna",
+      "prompt": "  test prompt  ",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "50mm editorial",
+      "result": "test prompt",
+      "created_at": "2026-05-11T01:44:08"
+    }
+  ],
+  "generation_history": [
+    {
+      "id": "aeea8368aae74127aa34f48e36b493a6",
+      "job_id": "9e47f81fcf55412a9ee5198f22ccb2a3",
+      "model_id": "local-api-general",
+      "provider": "Local API",
+      "status": "queued",
+      "detail": "Job updated to queued",
+      "created_at": "2026-05-18T03:00:44"
+    },
+    {
+      "id": "558cda75a6294be39b50df0ecf66d1e6",
+      "job_id": "9e47f81fcf55412a9ee5198f22ccb2a3",
+      "model_id": "local-api-general",
+      "provider": "Local API",
+      "status": "cancelled",
+      "detail": "Job updated to cancelled",
+      "created_at": "2026-05-18T03:00:41"
+    },
+    {
+      "id": "69c8335396164a3d9bdef70bfa992a7a",
+      "job_id": "9e47f81fcf55412a9ee5198f22ccb2a3",
+      "model_id": "local-api-general",
+      "provider": "Local API",
+      "status": "queued",
+      "detail": "Job updated to queued",
+      "created_at": "2026-05-18T03:00:37"
+    },
+    {
+      "id": "9f467f4129e646179ee67be9742c3ec5",
+      "job_id": "9e47f81fcf55412a9ee5198f22ccb2a3",
+      "model_id": "local-api-general",
+      "provider": "Local API",
+      "status": "completed",
+      "detail": "Job updated to completed",
+      "created_at": "2026-05-18T03:00:35"
+    },
+    {
+      "id": "a92bb761814641dcb5161b51db058c2e",
+      "job_id": "9e47f81fcf55412a9ee5198f22ccb2a3",
+      "model_id": "local-api-general",
+      "provider": "Local API",
+      "status": "running",
+      "detail": "Job updated to running",
+      "created_at": "2026-05-18T03:00:30"
+    },
+    {
+      "id": "0dd1547eefa743538943e659904f1bbe",
+      "job_id": "9e47f81fcf55412a9ee5198f22ccb2a3",
+      "model_id": "local-api-general",
+      "provider": "Local API",
+      "status": "queued",
+      "detail": "Queued mock generation job",
+      "created_at": "2026-05-13T11:07:54"
+    }
+  ],
+  "model_usage": {
+    "local-api-general": 6
+  },
+  "recent_actions": [
+    {
+      "id": "07725cb611d146adb476a94b2c8d3fef",
+      "type": "workflow_action",
+      "action": "generate_title",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "selected content Production Draft",
+      "created_at": "2026-05-18T03:01:14"
+    },
+    {
+      "id": "7bba054a51aa4feb926579f8b3bbf6d8",
+      "type": "workflow_action",
+      "action": "suggest_caption",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "Manual caption draft for selected content: polished, confident, and ready for creator review.",
+      "created_at": "2026-05-18T03:01:13"
+    },
+    {
+      "id": "c15f71f3d98149bdb68a3ddd42376639",
+      "type": "workflow_action",
+      "action": "generate_title",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "selected content Production Draft",
+      "created_at": "2026-05-18T03:01:10"
+    },
+    {
+      "id": "ec220695427040958da9003726b09f7d",
+      "type": "workflow_action",
+      "action": "suggest_caption",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "Manual caption draft for selected content: polished, confident, and ready for creator review.",
+      "created_at": "2026-05-18T03:00:25"
+    },
+    {
+      "id": "d56ccf11a0d44e9fa8b12a4138e18936",
+      "type": "workflow_action",
+      "action": "suggest_caption",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "Manual caption draft for selected content: polished, confident, and ready for creator review.",
+      "created_at": "2026-05-18T03:00:25"
+    },
+    {
+      "id": "830d6bf3747f4fe0b4c73f8926ebb146",
+      "type": "workflow_action",
+      "action": "suggest_caption",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "Manual caption draft for selected content: polished, confident, and ready for creator review.",
+      "created_at": "2026-05-18T03:00:24"
+    },
+    {
+      "id": "c9a49e3fab084b1197b9e44cc5adaa54",
+      "type": "workflow_action",
+      "action": "suggest_caption",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "Manual caption draft for selected content: polished, confident, and ready for creator review.",
+      "created_at": "2026-05-18T03:00:24"
+    },
+    {
+      "id": "df31b56ac58a4774ba95fd82be371965",
+      "type": "workflow_action",
+      "action": "generate_title",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "selected content Production Draft",
+      "created_at": "2026-05-18T03:00:22"
+    },
+    {
+      "id": "a393383bbcf44cb9ab285822967cd242",
+      "type": "workflow_action",
+      "action": "generate_title",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "selected content Production Draft",
+      "created_at": "2026-05-18T03:00:22"
+    },
+    {
+      "id": "219bad372b4941dea8d597c8c0df856f",
+      "type": "workflow_action",
+      "action": "generate_title",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "selected content Production Draft",
+      "created_at": "2026-05-18T03:00:21"
+    },
+    {
+      "id": "02f1bcd623134751a9c4018b02702dab",
+      "type": "workflow_action",
+      "action": "generate_title",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "selected content Production Draft",
+      "created_at": "2026-05-18T03:00:20"
+    },
+    {
+      "id": "a86292b89c39428580a43338cc1544ac",
+      "type": "workflow_action",
+      "action": "suggest_caption",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "Manual caption draft for selected content: polished, confident, and ready for creator review.",
+      "created_at": "2026-05-18T02:59:50"
+    },
+    {
+      "id": "d6cb5f1441554b0baca0c2ba2c199435",
+      "type": "workflow_action",
+      "action": "generate_title",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "selected content Production Draft",
+      "created_at": "2026-05-18T02:59:02"
+    },
+    {
+      "id": "53266cce801b48c6ac80eb1e9ed646ec",
+      "type": "workflow_action",
+      "action": "suggest_caption",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "Manual caption draft for selected content: polished, confident, and ready for creator review.",
+      "created_at": "2026-05-18T02:58:58"
+    },
+    {
+      "id": "b3ae40ded43a4e2480aa6c4f64699dc8",
+      "type": "workflow_action",
+      "action": "suggest_caption",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "Manual caption draft for selected content: polished, confident, and ready for creator review.",
+      "created_at": "2026-05-18T02:58:58"
+    },
+    {
+      "id": "1df8736b30d1490ea863f09f37209c1b",
+      "type": "workflow_action",
+      "action": "suggest_caption",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "Manual caption draft for selected content: polished, confident, and ready for creator review.",
+      "created_at": "2026-05-18T02:58:57"
+    },
+    {
+      "id": "c63a2336a1234b18b0ff2299d446c619",
+      "type": "workflow_action",
+      "action": "generate_title",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "selected content Production Draft",
+      "created_at": "2026-05-18T02:58:55"
+    },
+    {
+      "id": "639bff8d4be942c8b8558fa6c9fd10de",
+      "type": "workflow_action",
+      "action": "auto_tag_asset",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": [
+        "portrait",
+        "creator",
+        "review",
+        "manual-check"
+      ],
+      "created_at": "2026-05-18T02:38:15"
+    },
+    {
+      "id": "00035d9d487e4b65a785f90960c4c09d",
+      "type": "workflow_action",
+      "action": "suggest_caption",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "Manual caption draft for selected content: polished, confident, and ready for creator review.",
+      "created_at": "2026-05-18T02:38:11"
+    },
+    {
+      "id": "eb0ff6eb81fa48e1a1709e0a010ecaa8",
+      "type": "workflow_action",
+      "action": "generate_title",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "selected content Production Draft",
+      "created_at": "2026-05-18T02:38:07"
+    },
+    {
+      "id": "7aaf6b9e29f7473fa0e42a710600f289",
+      "type": "workflow_action",
+      "action": "generate_title",
+      "influencer": "Gianna",
+      "asset_path": "",
+      "prompt_id": "",
+      "result": "selected content Production Draft",
+      "created_at": "2026-05-18T02:38:05"
+    },
+    {
+      "id": "bea832ab2749462a8a15dc6d604444d2",
+      "type": "prompt_assistant",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-18T02:30:22"
+    },
+    {
+      "id": "69b30c34c4bc4eeb9851f39e800d2afe",
+      "type": "prompt_assistant",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T11:42:39"
+    },
+    {
+      "id": "871b7ad071d042ec866f24c52f02ae7c",
+      "type": "prompt_assistant",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T11:07:26"
+    },
+    {
+      "id": "373c3c07c00b4c21831df371e59d1571",
+      "type": "prompt_assistant",
+      "action": "expand_prompt",
+      "influencer": "Gianna",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T11:07:24"
+    },
+    {
+      "id": "2860ff326e54483eae79dad290ea5845",
+      "type": "prompt_assistant",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T11:07:00"
+    },
+    {
+      "id": "ade32f1b156545bf8cb3e2781fcb0a84",
+      "type": "prompt_assistant",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T09:55:44"
+    },
+    {
+      "id": "472217db701c4051a96d64c56a32141c",
+      "type": "prompt_assistant",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "result": "Ollama Error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=90)",
+      "created_at": "2026-05-17T09:55:36"
+    },
+    {
+      "id": "9054342826f3448a984906d2f20fe5a4",
+      "type": "prompt_assistant",
+      "action": "convert_to_cinematic",
+      "influencer": "Gianna",
+      "result": "Cinematic frame of Create a luxury goth beach reel for Gianna, premium editorial atmosphere, controlled soft window, 35mm portrait, rich depth, subtle motion cues",
+      "created_at": "2026-05-13T11:08:56"
+    },
+    {
+      "id": "3e7a3a5c766f47e09f0c7737d94a0159",
+      "type": "prompt_assistant",
+      "action": "expand_prompt",
+      "influencer": "Gianna",
+      "result": "Create a luxury goth beach reel for Gianna, refined production details, wardrobe continuity, location intent, visual texture, cinematic mood, soft window, 35mm portrait, clean composition",
+      "created_at": "2026-05-13T11:08:30"
+    },
+    {
+      "id": "091d0c02b2d24df2be374dd71b86d916",
+      "type": "prompt_assistant",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "result": [
+        "Create a luxury goth beach reel for Gianna, variation 1, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 2, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 3, cinematic styling, soft window, 35mm portrait"
+      ],
+      "created_at": "2026-05-13T11:08:15"
+    },
+    {
+      "id": "d0cd3d609dc84aa0a9ad3b0b403a2081",
+      "type": "prompt_assistant",
+      "action": "convert_to_cinematic",
+      "influencer": "Gianna",
+      "result": "Cinematic frame of Create a luxury goth beach reel for Gianna, premium editorial atmosphere, controlled soft window, 35mm portrait, rich depth, subtle motion cues",
+      "created_at": "2026-05-13T11:07:51"
+    },
+    {
+      "id": "28d04a7598a94979a0440af69e9af47e",
+      "type": "prompt_assistant",
+      "action": "clean_prompt",
+      "influencer": "Gianna",
+      "result": "Create a luxury goth beach reel for Gianna",
+      "created_at": "2026-05-13T11:07:49"
+    },
+    {
+      "id": "2ab4b19149074cd3b098de42e7fa09e9",
+      "type": "prompt_assistant",
+      "action": "expand_prompt",
+      "influencer": "Gianna",
+      "result": "Create a luxury goth beach reel for Gianna, refined production details, wardrobe continuity, location intent, visual texture, cinematic mood, soft window, 35mm portrait, clean composition",
+      "created_at": "2026-05-13T11:07:40"
+    },
+    {
+      "id": "c87ff43f288f4c599e38aa02b036d13d",
+      "type": "prompt_assistant",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "result": [
+        "Create a luxury goth beach reel for Gianna, variation 1, luxury styling, golden hour, handheld motion",
+        "Create a luxury goth beach reel for Gianna, variation 2, luxury styling, golden hour, handheld motion",
+        "Create a luxury goth beach reel for Gianna, variation 3, luxury styling, golden hour, handheld motion"
+      ],
+      "created_at": "2026-05-13T11:07:36"
+    },
+    {
+      "id": "ea0af0e64d5240208cfa782f874e413b",
+      "type": "prompt_assistant",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "result": [
+        "Create a luxury goth beach reel for Gianna, variation 1, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 2, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 3, cinematic styling, soft window, 35mm portrait"
+      ],
+      "created_at": "2026-05-13T11:07:20"
+    },
+    {
+      "id": "59d5aeffe82846d2b0a97ba707282c4e",
+      "type": "prompt_assistant",
+      "action": "generate_variations",
+      "influencer": "Gianna",
+      "result": [
+        "Create a luxury goth beach reel for Gianna, variation 1, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 2, cinematic styling, soft window, 35mm portrait",
+        "Create a luxury goth beach reel for Gianna, variation 3, cinematic styling, soft window, 35mm portrait"
+      ],
+      "created_at": "2026-05-13T10:59:55"
+    },
+    {
+      "id": "53f57387f6cd4ff2985abbebe10810d7",
+      "type": "prompt_assistant",
+      "action": "clean_prompt",
+      "influencer": "Gianna",
+      "result": "test prompt",
+      "created_at": "2026-05-11T01:44:08"
+    }
+  ],
+  "reusable_presets": {
+    "style": [
+      "cinematic",
+      "editorial",
+      "luxury",
+      "documentary",
+      "social-native"
+    ],
+    "shot": [
+      "close portrait",
+      "medium portrait",
+      "full body",
+      "environmental",
+      "detail shot"
+    ],
+    "lighting": [
+      "soft window",
+      "cinematic contrast",
+      "neon rim",
+      "golden hour",
+      "studio softbox"
+    ],
+    "camera": [
+      "35mm portrait",
+      "50mm editorial",
+      "85mm compression",
+      "wide establishing",
+      "handheld motion"
+    ],
+    "blocks": [
+      "consistent identity details",
+      "premium editorial polish",
+      "natural pose language",
+      "clean background separation"
+    ],
+    "templates": []
+  }
+}

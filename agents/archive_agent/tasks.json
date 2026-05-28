@@ -1,0 +1,17 @@
+[
+  {
+    "task": "scan_archive",
+    "priority": "high",
+    "status": "pending"
+  },
+  {
+    "task": "categorize_old_content",
+    "priority": "high",
+    "status": "pending"
+  },
+  {
+    "task": "identify_repost_material",
+    "priority": "medium",
+    "status": "pending"
+  }
+]

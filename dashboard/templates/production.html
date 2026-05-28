@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" class="bg-[#061535] text-zinc-100">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Production Pipeline | Creator OS</title>
+  <meta name="theme-color" content="#0b2a61">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Creator OS">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 24px 80px rgba(0, 0, 0, 0.35)',
+            insetline: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app_shell.js" defer></script>
+  <script src="/static/production.js" defer></script>
+  <script src="/static/mobile.js" defer></script>
+  <script src="/static/ai_assistant.js" defer></script>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-[#061535] text-zinc-100 antialiased">
+  <div class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_18%_0%,rgba(56,189,248,0.24),transparent_34rem),radial-gradient(circle_at_88%_18%,rgba(59,130,246,0.22),transparent_32rem),linear-gradient(135deg,#061535_0%,#0b2a61_48%,#123c82_100%)]"></div>
+
+  <div class="min-h-screen lg:flex">
+    <aside class="border-b border-white/10 bg-black/40 px-4 py-4 backdrop-blur-xl lg:fixed lg:inset-y-0 lg:left-0 lg:w-72 lg:border-b-0 lg:border-r lg:px-5 lg:py-6">
+      <div class="flex items-center justify-between lg:block">
+        <div>
+          <p class="text-xs uppercase tracking-[0.32em] text-sky-200/60">Creator OS</p>
+          <h1 class="mt-2 text-2xl font-semibold tracking-normal text-white">Production Desk</h1>
+        </div>
+        <div class="rounded-full border border-sky-300/20 bg-sky-300/10 px-3 py-1 text-xs text-sky-100 lg:mt-5 lg:inline-flex">Local</div>
+      </div>
+
+      <nav class="mt-6 grid grid-cols-3 gap-2 text-sm lg:grid-cols-1">
+        <a class="nav-item" href="/">Dashboard</a>
+        <a class="nav-item active" href="/production">Production</a>
+        <a class="nav-item" href="/ai">AI Control</a>
+        <a class="nav-item" href="/influencers/gianna">Gianna</a>
+        <a class="nav-item" href="/influencers/fiona">Fiona</a>
+        <a class="nav-item" href="/influencers/cressida">Cressida</a>
+        <a class="nav-item" href="/influencers/gianna/assets">Assets</a>
+        <a class="nav-item" href="/prompts">Prompts</a>
+        <a class="nav-item" href="#exports">Exports</a>
+        <a class="nav-item" href="#analytics">Analytics</a>
+      </nav>
+
+      <div class="mt-8 hidden rounded-3xl border border-sky-200/10 bg-white/[0.04] p-4 shadow-insetline lg:block">
+        <p class="text-xs uppercase tracking-[0.24em] text-sky-200/60">Pipeline</p>
+        <div id="sidePipelineStats" class="mt-3 grid gap-2 text-sm text-sky-100/75"></div>
+      </div>
+    </aside>
+
+    <main class="w-full px-4 pb-24 pt-4 lg:ml-72 lg:px-8 lg:pt-6">
+      <header class="sticky top-0 z-20 -mx-4 border-b border-white/10 bg-[#061535]/88 px-4 py-4 backdrop-blur-xl lg:-mx-8 lg:px-8">
+        <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+          <div>
+            <p id="productionSync" class="text-sm text-sky-100/65">Syncing production data...</p>
+            <h2 class="mt-2 text-2xl font-semibold tracking-normal text-white md:text-3xl">Full Production Pipeline</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-5 xl:w-[820px]">
+            <button class="muted-button" type="button" data-production-action="prompt">Prompt</button>
+            <button class="muted-button" type="button" data-production-action="upload">Upload</button>
+            <button class="muted-button" type="button" data-production-action="task">Task</button>
+            <button class="muted-button" type="button" data-production-action="schedule">Schedule</button>
+            <button class="muted-button" type="button" data-production-action="export">Export Pack</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="pt-6">
+        <div id="productionMetrics" class="grid gap-4 md:grid-cols-2 xl:grid-cols-5"></div>
+      </section>
+
+      <section class="mt-5 grid gap-5 2xl:grid-cols-[minmax(0,1.25fr)_minmax(380px,0.75fr)]">
+        <article id="calendar" class="panel scroll-mt-24">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Content Calendar</p>
+              <h3 class="panel-title">Monthly Planner</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input id="productionMonth" class="field w-[150px]" type="month">
+              <button id="refreshProduction" class="muted-button" type="button">Refresh</button>
+            </div>
+          </div>
+          <div id="calendarGrid" class="production-calendar-grid mt-5"></div>
+        </article>
+
+        <aside class="grid gap-5">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Today View</p>
+                <h3 class="panel-title">Today</h3>
+              </div>
+              <span id="publishCounter" class="status-pill">0 published</span>
+            </div>
+            <div id="todayList" class="mt-5 grid gap-3"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Upcoming Queue</p>
+                <h3 class="panel-title">Queue</h3>
+              </div>
+            </div>
+            <div id="upcomingQueue" class="mt-5 grid gap-3"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Overdue</p>
+                <h3 class="panel-title">Needs Attention</h3>
+              </div>
+            </div>
+            <div id="overdueList" class="mt-5 grid gap-3"></div>
+          </article>
+        </aside>
+      </section>
+
+      <section class="mt-5 grid gap-5 xl:grid-cols-[minmax(360px,0.8fr)_minmax(0,1.2fr)]">
+        <article class="panel scroll-mt-24">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Schedule Builder</p>
+              <h3 class="panel-title">Create Calendar Item</h3>
+            </div>
+          </div>
+          <form id="calendarForm" class="mt-5 grid gap-3">
+            <input name="title" class="field" placeholder="Content title" required maxlength="180">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <select name="influencer" class="field" data-influencer-select></select>
+              <select name="platform" class="field" data-platform-select></select>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input name="scheduled_date" class="field" type="date" required>
+              <select name="status" class="field" data-calendar-status-select></select>
+            </div>
+            <select name="asset_path" class="field" data-asset-select></select>
+            <select name="prompt_id" class="field" data-prompt-select></select>
+            <input name="tags" class="field" placeholder="Tags, comma separated">
+            <textarea name="notes" class="field min-h-[96px]" placeholder="Production notes"></textarea>
+            <div class="grid gap-3 sm:grid-cols-[1fr_120px]">
+              <select name="priority" class="field" data-priority-select></select>
+              <button class="muted-button" type="submit">Save Slot</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Weekly Production Board</p>
+              <h3 class="panel-title">Next Seven Days</h3>
+            </div>
+          </div>
+          <div id="weekBoard" class="week-board mt-5"></div>
+        </article>
+      </section>
+
+      <section id="workflow" class="mt-5 scroll-mt-24">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Workflow Pipeline</p>
+              <h3 class="panel-title">Kanban Board</h3>
+            </div>
+            <span id="workflowCompletion" class="status-pill">0% complete</span>
+          </div>
+          <form id="workflowForm" class="mt-5 grid gap-3 rounded-3xl border border-white/10 bg-black/20 p-4 md:grid-cols-[minmax(180px,1fr)_150px_150px_150px_110px]">
+            <input name="title" class="field md:col-span-2" placeholder="Workflow item" required maxlength="180">
+            <select name="influencer" class="field" data-influencer-select></select>
+            <select name="stage" class="field" data-workflow-stage-select></select>
+            <button class="muted-button" type="submit">Add</button>
+            <select name="asset_path" class="field md:col-span-2" data-asset-select></select>
+            <select name="prompt_id" class="field" data-prompt-select></select>
+            <select name="calendar_id" class="field" data-calendar-select></select>
+            <input name="progress" class="field" type="number" min="0" max="100" value="0">
+          </form>
+          <div id="workflowBoard" class="pipeline-board mt-5"></div>
+        </article>
+      </section>
+
+      <section id="exports" class="mt-5 grid gap-5 xl:grid-cols-[minmax(360px,0.8fr)_minmax(0,1.2fr)] scroll-mt-24">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Export Center</p>
+              <h3 class="panel-title">Prepare Posting Pack</h3>
+            </div>
+          </div>
+          <form id="exportPackForm" class="mt-5 grid gap-3">
+            <input name="title" class="field" placeholder="Pack title">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <select name="influencer" class="field" data-influencer-select></select>
+              <select name="platform" class="field" data-export-platform-select></select>
+            </div>
+            <select name="preset" class="field" data-export-preset-select></select>
+            <select name="prompt_id" class="field" data-prompt-select></select>
+            <select name="asset_paths" class="field min-h-[156px]" data-export-asset-select multiple></select>
+            <textarea name="notes" class="field min-h-[96px]" placeholder="Export notes"></textarea>
+            <button class="muted-button" type="submit">Prepare Posting Pack</button>
+          </form>
+          <p id="exportPackStatus" class="mt-4 text-xs text-sky-100/60"></p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Export Queue</p>
+              <h3 class="panel-title">Packs and History</h3>
+            </div>
+            <div id="exportSummary" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="exportQueue" class="mt-5 grid gap-3"></div>
+        </article>
+      </section>
+
+      <section class="mt-5 grid gap-5 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Content Relations</p>
+              <h3 class="panel-title">Prompt Asset Task Calendar Export</h3>
+            </div>
+          </div>
+          <div id="relationsPanel" class="relation-map mt-5"></div>
+        </article>
+
+        <article id="analytics" class="panel scroll-mt-24">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Analytics Overview</p>
+              <h3 class="panel-title">Production Velocity</h3>
+            </div>
+          </div>
+          <div id="analyticsPanel" class="mt-5 grid gap-3 sm:grid-cols-2"></div>
+          <div id="activityChart" class="activity-chart mt-5"></div>
+          <div id="velocityBars" class="mt-5 grid gap-3"></div>
+          <div id="influencerStats" class="mt-5 grid gap-3 lg:grid-cols-3"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <section id="productionPreviewModal" class="media-modal" aria-hidden="true">
+    <button class="media-modal-backdrop" type="button" data-preview-close></button>
+    <div class="media-modal-dialog production-preview-dialog">
+      <button class="muted-button sticky-close" type="button" data-preview-close>Close</button>
+      <div id="productionPreviewContent"></div>
+    </div>
+  </section>
+</body>
+</html>

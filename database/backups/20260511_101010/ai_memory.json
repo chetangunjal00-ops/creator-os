@@ -1,0 +1,66 @@
+{
+  "prompt_history": [
+    {
+      "id": "f0db57264f434f5a9279c31c38c5edff",
+      "action": "clean_prompt",
+      "influencer": "Gianna",
+      "prompt": "  test prompt  ",
+      "negative_prompt": "",
+      "style_preset": "cinematic",
+      "shot_preset": "close portrait",
+      "lighting_preset": "soft window",
+      "camera_preset": "50mm editorial",
+      "result": "test prompt",
+      "created_at": "2026-05-11T01:44:08"
+    }
+  ],
+  "generation_history": [],
+  "model_usage": {},
+  "recent_actions": [
+    {
+      "id": "53f57387f6cd4ff2985abbebe10810d7",
+      "type": "prompt_assistant",
+      "action": "clean_prompt",
+      "influencer": "Gianna",
+      "result": "test prompt",
+      "created_at": "2026-05-11T01:44:08"
+    }
+  ],
+  "reusable_presets": {
+    "style": [
+      "cinematic",
+      "editorial",
+      "luxury",
+      "documentary",
+      "social-native"
+    ],
+    "shot": [
+      "close portrait",
+      "medium portrait",
+      "full body",
+      "environmental",
+      "detail shot"
+    ],
+    "lighting": [
+      "soft window",
+      "cinematic contrast",
+      "neon rim",
+      "golden hour",
+      "studio softbox"
+    ],
+    "camera": [
+      "35mm portrait",
+      "50mm editorial",
+      "85mm compression",
+      "wide establishing",
+      "handheld motion"
+    ],
+    "blocks": [
+      "consistent identity details",
+      "premium editorial polish",
+      "natural pose language",
+      "clean background separation"
+    ],
+    "templates": []
+  }
+}

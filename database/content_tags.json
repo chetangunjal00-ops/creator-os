@@ -1,0 +1,39 @@
+{
+  "content_types": [
+    "selfie",
+    "mirror",
+    "gym",
+    "bikini",
+    "lingerie",
+    "fashion",
+    "goth",
+    "anime",
+    "luxury",
+    "nightlife",
+    "couple",
+    "cinematic",
+    "tattoo",
+    "editorial",
+    "soft",
+    "dominant",
+    "motorcycle",
+    "mansion",
+    "pool",
+    "beach"
+  ],
+
+  "platforms": [
+    "instagram",
+    "fanvue",
+    "backup_repost"
+  ],
+
+  "status": [
+    "raw",
+    "selected",
+    "edited",
+    "scheduled",
+    "posted",
+    "archived"
+  ]
+}

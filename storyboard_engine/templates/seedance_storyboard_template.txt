@@ -1,0 +1,48 @@
+Create a cinematic 4x4 storyboard grid.
+
+16 frames total.
+
+Style:
+high-energy animated film
+graphic novel aesthetic
+halftone textures
+comic shading
+cinematic lighting
+motion blur
+dynamic camera angles
+speed streaks
+chromatic aberration
+expressive motion
+
+Character consistency:
+same exact character in every frame
+consistent clothing
+consistent hairstyle
+consistent lighting logic
+
+Scene:
+{SCENE_DESCRIPTION}
+
+Character:
+{CHARACTER_DESCRIPTION}
+
+Action Flow:
+{ACTION_SEQUENCE}
+
+Frame Captions:
+1.
+2.
+3.
+4.
+5.
+6.
+7.
+8.
+9.
+10.
+11.
+12.
+13.
+14.
+15.
+16.

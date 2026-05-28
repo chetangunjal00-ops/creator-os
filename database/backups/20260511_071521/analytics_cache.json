@@ -1,0 +1,112 @@
+{
+  "latest": {
+    "generated_at": "2026-05-11T01:45:16",
+    "cards": {
+      "total_assets": 5,
+      "prompts_created": 1,
+      "exports_completed": 0,
+      "scheduled_posts": 0,
+      "workflow_completion_rate": 0
+    },
+    "per_influencer": [
+      {
+        "influencer": "Gianna",
+        "assets": 0,
+        "prompts": 1,
+        "scheduled": 0,
+        "exports": 0,
+        "workflow": 0
+      },
+      {
+        "influencer": "Fiona",
+        "assets": 0,
+        "prompts": 0,
+        "scheduled": 0,
+        "exports": 0,
+        "workflow": 0
+      },
+      {
+        "influencer": "Cressida",
+        "assets": 0,
+        "prompts": 0,
+        "scheduled": 0,
+        "exports": 0,
+        "workflow": 0
+      }
+    ],
+    "weekly_activity": [
+      {
+        "day": "2026-05-05",
+        "calendar": 0,
+        "workflow": 0,
+        "exports": 0
+      },
+      {
+        "day": "2026-05-06",
+        "calendar": 0,
+        "workflow": 0,
+        "exports": 0
+      },
+      {
+        "day": "2026-05-07",
+        "calendar": 0,
+        "workflow": 0,
+        "exports": 0
+      },
+      {
+        "day": "2026-05-08",
+        "calendar": 0,
+        "workflow": 0,
+        "exports": 0
+      },
+      {
+        "day": "2026-05-09",
+        "calendar": 0,
+        "workflow": 0,
+        "exports": 0
+      },
+      {
+        "day": "2026-05-10",
+        "calendar": 0,
+        "workflow": 0,
+        "exports": 0
+      },
+      {
+        "day": "2026-05-11",
+        "calendar": 0,
+        "workflow": 0,
+        "exports": 0
+      }
+    ],
+    "production_velocity": [
+      {
+        "label": "Idea",
+        "value": 0
+      },
+      {
+        "label": "Prompting",
+        "value": 0
+      },
+      {
+        "label": "Generating",
+        "value": 0
+      },
+      {
+        "label": "Reviewing",
+        "value": 0
+      },
+      {
+        "label": "Editing",
+        "value": 0
+      },
+      {
+        "label": "Scheduled",
+        "value": 0
+      },
+      {
+        "label": "Published",
+        "value": 0
+      }
+    ]
+  }
+}

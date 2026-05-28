@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" class="bg-[#f8fbff] text-zinc-100">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Archive | AI Influencer OS</title>
+  <meta name="theme-color" content="#0b2a61">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Creator OS">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
+          },
+          boxShadow: {
+            insetline: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app_shell.js" defer></script>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-[#f8fbff] text-zinc-100 antialiased">
+  <div class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(125,211,252,0.34),transparent_34rem),radial-gradient(circle_at_88%_18%,rgba(186,230,253,0.44),transparent_30rem),linear-gradient(135deg,#ffffff_0%,#f8fbff_48%,#dff2ff_100%)]"></div>
+
+  <div class="min-h-screen lg:flex">
+    <aside class="border-b border-white/10 bg-black/35 px-4 py-4 backdrop-blur-xl lg:fixed lg:inset-y-0 lg:left-0 lg:w-72 lg:border-b-0 lg:border-r lg:px-5 lg:py-6">
+      <div class="flex items-center justify-between lg:block">
+        <div>
+          <p class="text-xs uppercase tracking-[0.32em] text-zinc-500">Creator OS</p>
+          <h1 class="mt-2 text-2xl font-semibold tracking-normal text-zinc-50">AI Influencer OS</h1>
+        </div>
+        <a href="/" class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-zinc-400 transition hover:bg-white/[0.07] lg:mt-5 lg:inline-flex">Dashboard</a>
+      </div>
+
+      <nav class="mt-6 grid grid-cols-3 gap-2 text-sm lg:grid-cols-1">
+        <a class="nav-item" href="/">Dashboard</a>
+        <a class="nav-item" href="/production">Production</a>
+        <a class="nav-item" href="/ai">AI Control</a>
+        <a class="nav-item" href="/influencers/gianna">Gianna</a>
+        <a class="nav-item" href="/influencers/fiona">Fiona</a>
+        <a class="nav-item" href="/influencers/cressida">Cressida</a>
+        <a class="nav-item active" href="/prompts">Prompts</a>
+        <a class="nav-item" href="/#settings">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="w-full px-4 pb-10 pt-4 lg:ml-72 lg:px-8 lg:pt-6">
+      <header class="rounded-[2rem] border border-white/10 bg-white/[0.035] p-5 shadow-insetline md:p-7">
+        <div class="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+          <div>
+            <p class="eyebrow">Prompt Archive</p>
+            <h2 class="mt-3 text-4xl font-semibold tracking-normal text-zinc-50 md:text-6xl">Prompt Library</h2>
+            <p class="mt-4 max-w-2xl text-sm leading-6 text-zinc-400">Search local prompt files, browse categories, preview Markdown, and copy text for manual use.</p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 xl:w-[420px]" id="promptMetrics"></div>
+        </div>
+      </header>
+
+      <section class="mt-5 panel">
+        <div class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_220px_220px]">
+          <input id="searchInput" class="field" placeholder="Search prompts, filenames, paths, or content">
+          <select id="influencerFilter" class="field">
+            <option value="all">All influencers</option>
+            <option value="global">Global</option>
+            <option value="Gianna">Gianna</option>
+            <option value="Fiona">Fiona</option>
+            <option value="Cressida">Cressida</option>
+          </select>
+          <select id="categoryFilter" class="field">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+        <div id="categoryChips" class="mt-4 flex flex-wrap gap-2"></div>
+      </section>
+
+      <section class="mt-5">
+        <div id="promptGrid" class="grid gap-4 xl:grid-cols-2"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const state = {
+      items: [],
+      query: '',
+      influencer: new URLSearchParams(window.location.search).get('influencer') || 'all',
+      category: 'all',
+    };
+
+    async function getJson(url) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(await response.text());
+      return response.json();
+    }
+
+    function escapeHtml(value) {
+      return String(value || '').replace(/[&<>"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character]));
+    }
+
+    function inlineMarkdown(value) {
+      return escapeHtml(value)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    }
+
+    function renderMarkdown(markdown) {
+      const lines = String(markdown || '').split(/\r?\n/);
+      let html = '';
+      let inList = false;
+      let inCode = false;
+      for (const line of lines) {
+        if (line.trim().startsWith('```')) {
+          html += inCode ? '</code></pre>' : '<pre><code>';
+          inCode = !inCode;
+          continue;
+        }
+        if (inCode) {
+          html += `${escapeHtml(line)}\n`;
+          continue;
+        }
+        if (/^#{1,3}\s+/.test(line)) {
+          if (inList) { html += '</ul>'; inList = false; }
+          const level = Math.min(line.match(/^#+/)[0].length + 2, 5);
+          html += `<h${level}>${inlineMarkdown(line.replace(/^#{1,3}\s+/, ''))}</h${level}>`;
+          continue;
+        }
+        if (/^[-*]\s+/.test(line)) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += `<li>${inlineMarkdown(line.replace(/^[-*]\s+/, ''))}</li>`;
+          continue;
+        }
+        if (inList) { html += '</ul>'; inList = false; }
+        if (line.trim()) {
+          html += `<p>${inlineMarkdown(line)}</p>`;
+        }
+      }
+      if (inList) html += '</ul>';
+      if (inCode) html += '</code></pre>';
+      return html || '<p>No preview available.</p>';
+    }
+
+    function metric(label, value) {
+      return `<article class="rounded-3xl border border-white/10 bg-black/20 p-4"><span class="block text-[11px] uppercase tracking-[0.18em] text-zinc-500">${label}</span><strong class="mt-3 block text-2xl font-semibold text-zinc-100">${value}</strong></article>`;
+    }
+
+    function promptMatches(prompt) {
+      const query = state.query.toLowerCase();
+      const influencer = prompt.influencer || 'global';
+      const haystack = [prompt.title, prompt.filename, prompt.path, prompt.category, prompt.content].join(' ').toLowerCase();
+      return (!query || haystack.includes(query))
+        && (state.influencer === 'all' || state.influencer === influencer)
+        && (state.category === 'all' || state.category === prompt.category);
+    }
+
+    function promptCard(prompt) {
+      return `<article class="prompt-card">
+        <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+          <div class="min-w-0">
+            <div class="flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+              <span>${prompt.influencer || 'global'}</span>
+              <span>${prompt.category}</span>
+              <span>${prompt.extension}</span>
+            </div>
+            <h3 class="mt-3 truncate text-xl font-semibold text-zinc-100">${escapeHtml(prompt.title)}</h3>
+            <p class="mt-2 truncate text-xs text-zinc-500">${escapeHtml(prompt.path)}</p>
+          </div>
+          <button class="copy-button" type="button" data-prompt-id="${escapeHtml(prompt.id)}">Copy</button>
+        </div>
+        <div class="markdown-preview mt-5">${renderMarkdown(prompt.content)}</div>
+      </article>`;
+    }
+
+    function renderFilters(summary) {
+      const categories = summary.categories || [];
+      document.getElementById('categoryFilter').innerHTML = '<option value="all">All categories</option>' + categories.map(category => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join('');
+      document.getElementById('categoryFilter').value = state.category;
+      document.getElementById('influencerFilter').value = state.influencer;
+      document.getElementById('categoryChips').innerHTML = ['all', ...categories].map(category => `<button class="chip ${state.category === category ? 'is-active' : ''}" data-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join('');
+    }
+
+    function render() {
+      const filtered = state.items.filter(promptMatches);
+      document.getElementById('promptMetrics').innerHTML = [
+        metric('Total', state.items.length),
+        metric('Shown', filtered.length),
+        metric('Categories', new Set(state.items.map(item => item.category)).size),
+      ].join('');
+      document.getElementById('promptGrid').innerHTML = filtered.length ? filtered.map(promptCard).join('') : `<div class="empty-card xl:col-span-2">No prompts match the current filters. Add .md or .txt files to prompts folders to populate the archive.</div>`;
+    }
+
+    async function hydrate() {
+      const data = await getJson('/api/prompts');
+      state.items = data.items;
+      renderFilters(data.summary);
+      render();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', event => {
+      state.query = event.target.value;
+      render();
+    });
+
+    document.getElementById('influencerFilter').addEventListener('change', event => {
+      state.influencer = event.target.value;
+      render();
+    });
+
+    document.getElementById('categoryFilter').addEventListener('change', event => {
+      state.category = event.target.value;
+      renderFilters({ categories: [...new Set(state.items.map(item => item.category))].sort() });
+      render();
+    });
+
+    document.getElementById('categoryChips').addEventListener('click', event => {
+      const button = event.target.closest('button[data-category]');
+      if (!button) return;
+      state.category = button.dataset.category;
+      renderFilters({ categories: [...new Set(state.items.map(item => item.category))].sort() });
+      render();
+    });
+
+    document.getElementById('promptGrid').addEventListener('click', async event => {
+      const button = event.target.closest('button[data-prompt-id]');
+      if (!button) return;
+      const prompt = state.items.find(item => item.id === button.dataset.promptId);
+      if (!prompt) return;
+      await navigator.clipboard.writeText(prompt.content);
+      button.textContent = 'Copied';
+      setTimeout(() => { button.textContent = 'Copy'; }, 1200);
+    });
+
+    hydrate().catch(error => {
+      document.body.insertAdjacentHTML('beforeend', `<pre class="fixed bottom-4 left-4 right-4 rounded-2xl border border-red-900/40 bg-black p-4 text-xs text-red-200">${escapeHtml(error.message)}</pre>`);
+    });
+  </script>
+</body>
+</html>

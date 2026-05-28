@@ -1,0 +1,50 @@
+[
+  {
+    "id": "5ebfbad237ba40ddbe00c6ed6360e5c4",
+    "timestamp": "2026-05-10T04:48:19",
+    "last_seen_at": "2026-05-10T04:48:19",
+    "filename": "ChatGPT Image May 4, 2026, 03_50_58 PM.png",
+    "extension": ".png",
+    "path": "incoming_downloads\\ChatGPT Image May 4, 2026, 03_50_58 PM.png",
+    "asset_type": "image",
+    "influencer": null,
+    "influencer_tag_status": "untagged",
+    "tags": []
+  },
+  {
+    "id": "90a39542d66b494fb01bfb9308ae539c",
+    "timestamp": "2026-05-08T19:07:27",
+    "last_seen_at": "2026-05-10T04:48:19",
+    "filename": "Character_on_couch_eye_contact_202605041633.mp4",
+    "extension": ".mp4",
+    "path": "incoming_downloads\\Character_on_couch_eye_contact_202605041633.mp4",
+    "asset_type": "video",
+    "influencer": null,
+    "influencer_tag_status": "untagged",
+    "tags": []
+  },
+  {
+    "id": "1df186bc926542948318bb466959c85e",
+    "timestamp": "2026-05-08T19:07:27",
+    "last_seen_at": "2026-05-10T04:48:19",
+    "filename": "ChatGPT Image May 6, 2026, 06_54_20 PM.png",
+    "extension": ".png",
+    "path": "incoming_downloads\\ChatGPT Image May 6, 2026, 06_54_20 PM.png",
+    "asset_type": "image",
+    "influencer": null,
+    "influencer_tag_status": "untagged",
+    "tags": []
+  },
+  {
+    "id": "10d9df5ec0be468e9d69a7308c2ffbcd",
+    "timestamp": "2026-05-08T19:07:27",
+    "last_seen_at": "2026-05-10T04:48:19",
+    "filename": "download (5).jpg",
+    "extension": ".jpg",
+    "path": "incoming_downloads\\download (5).jpg",
+    "asset_type": "image",
+    "influencer": null,
+    "influencer_tag_status": "untagged",
+    "tags": []
+  }
+]

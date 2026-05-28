@@ -1,0 +1,36 @@
+{
+  "templates": [
+    {
+      "id": "fitness_portrait",
+      "name": "Fitness Portrait",
+      "category": "fitness",
+      "influencer": "gianna",
+      "template": "Professional fitness portrait of a stunning woman with {hair_color} hair, athletic build, wearing {outfit}, {pose}, {lighting}, {camera_angle}, high detail, photorealistic, 8k",
+      "variables": ["hair_color", "outfit", "pose", "lighting", "camera_angle"],
+      "created_at": "2026-05-11T00:00:00Z",
+      "updated_at": "2026-05-11T00:00:00Z"
+    },
+    {
+      "id": "luxury_lifestyle",
+      "name": "Luxury Lifestyle",
+      "category": "luxury",
+      "influencer": "fiona",
+      "template": "Elegant luxury lifestyle scene featuring a sophisticated woman in {setting}, wearing {designer_outfit}, {accessories}, {lighting}, {mood}, cinematic photography, 8k resolution",
+      "variables": ["setting", "designer_outfit", "accessories", "lighting", "mood"],
+      "created_at": "2026-05-11T00:00:00Z",
+      "updated_at": "2026-05-11T00:00:00Z"
+    },
+    {
+      "id": "goth_aesthetic",
+      "name": "Goth Aesthetic",
+      "category": "goth",
+      "influencer": "cressida",
+      "template": "Dark gothic aesthetic portrait of a mysterious woman with {makeup_style}, wearing {gothic_outfit}, {background}, {lighting}, dramatic shadows, high contrast, 8k",
+      "variables": ["makeup_style", "gothic_outfit", "background", "lighting"],
+      "created_at": "2026-05-11T00:00:00Z",
+      "updated_at": "2026-05-11T00:00:00Z"
+    }
+  ],
+  "categories": ["fitness", "luxury", "goth", "beauty", "fashion"],
+  "influencers": ["gianna", "fiona", "cressida"]
+}

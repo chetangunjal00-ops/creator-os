@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en" class="bg-[#f8fbff] text-zinc-100">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asset Browser | Creator OS</title>
+  <meta name="theme-color" content="#0b2a61">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Creator OS">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
+          },
+          boxShadow: {
+            insetline: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app_shell.js" defer></script>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-[#f8fbff] text-zinc-100 antialiased">
+  <div id="pageGlow" class="fixed inset-0 -z-10"></div>
+
+  <div class="min-h-screen lg:flex">
+    <aside class="border-b border-white/10 bg-black/35 px-4 py-4 backdrop-blur-xl lg:fixed lg:inset-y-0 lg:left-0 lg:w-72 lg:border-b-0 lg:border-r lg:px-5 lg:py-6">
+      <div class="flex items-center justify-between lg:block">
+        <div>
+          <p class="text-xs uppercase tracking-[0.32em] text-zinc-500">Creator OS</p>
+          <h1 class="mt-2 text-2xl font-semibold tracking-normal text-zinc-50">Operating Desk</h1>
+        </div>
+        <a href="/" class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-zinc-400 transition hover:bg-white/[0.07] lg:mt-5 lg:inline-flex">Dashboard</a>
+      </div>
+
+      <nav class="mt-6 grid grid-cols-3 gap-2 text-sm lg:grid-cols-1">
+        <a class="nav-item" href="/">Dashboard</a>
+        <a class="nav-item" href="/production">Production</a>
+        <a class="nav-item" href="/ai">AI Control</a>
+        <a id="workspaceLink" class="nav-item" href="#">Workspace</a>
+        <a class="nav-item active" href="#browser">Assets</a>
+        <a class="nav-item" href="/prompts">Prompts</a>
+        <a id="settingsLink" class="nav-item" href="#">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="w-full px-4 pb-10 pt-4 lg:ml-72 lg:px-8 lg:pt-6">
+      <header class="rounded-[2rem] border border-white/10 bg-white/[0.035] p-5 shadow-insetline md:p-7">
+        <div class="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+          <div>
+            <p class="text-sm text-zinc-500" id="workspaceRoot">Loading workspace...</p>
+            <h2 id="pageTitle" class="mt-3 text-4xl font-semibold tracking-normal text-zinc-50 md:text-6xl">Asset Browser</h2>
+            <p class="mt-4 max-w-2xl text-sm leading-6 text-zinc-400">Browse local image and video assets, inspect metadata, and keep lightweight production notes attached to each file.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:w-[520px]" id="assetMetrics"></div>
+        </div>
+      </header>
+
+      <section id="browser" class="mt-5 panel scroll-mt-24">
+        <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_260px]">
+          <label id="assetDropzone" class="upload-dropzone">
+            <span>Asset Upload</span>
+            <strong>Drop files or click to add</strong>
+            <p class="max-w-xl text-sm leading-6 text-zinc-500">Images and videos stay inside this influencer workspace. Choose a production folder before uploading.</p>
+            <input id="assetUploadInput" type="file" accept="image/*,video/*" multiple>
+          </label>
+          <div class="grid gap-3">
+            <select id="assetUploadFolder" class="field">
+              <option value="images">Images</option>
+              <option value="videos">Videos</option>
+              <option value="reels">Reels</option>
+              <option value="references">References</option>
+              <option value="exports">Exports</option>
+            </select>
+            <select id="assetUploadInfluencer" class="field">
+              <option value="Gianna">Assign Gianna</option>
+              <option value="Fiona">Assign Fiona</option>
+              <option value="Cressida">Assign Cressida</option>
+            </select>
+            <p id="assetUploadStatus" class="rounded-3xl border border-white/10 bg-black/20 p-4 text-xs leading-5 text-zinc-500">Ready for local uploads.</p>
+            <div id="assetUploadProgress" class="upload-progress" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+
+        <div class="mt-5 grid gap-3 xl:grid-cols-[minmax(0,1.3fr)_120px_120px_125px_125px_125px_125px_110px]">
+          <input id="assetSearch" class="field" placeholder="Search filename, path, tags, notes, or linked prompt">
+          <select id="assetTypeFilter" class="field">
+            <option value="all">All types</option>
+            <option value="image">Images</option>
+            <option value="video">Videos</option>
+          </select>
+          <select id="assetFolderFilter" class="field">
+            <option value="all">All folders</option>
+            <option value="incoming_downloads">Incoming</option>
+            <option value="images">Images</option>
+            <option value="videos">Videos</option>
+            <option value="reels">Reels</option>
+            <option value="references">References</option>
+            <option value="exports">Exports</option>
+          </select>
+          <select id="statusFilter" class="field">
+            <option value="all">All statuses</option>
+            <option value="raw">Raw</option>
+            <option value="selected">Selected</option>
+            <option value="edited">Edited</option>
+            <option value="exported">Exported</option>
+            <option value="posted">Posted</option>
+            <option value="archived">Archived</option>
+          </select>
+          <select id="favoriteFilter" class="field">
+            <option value="false">All assets</option>
+            <option value="true">Favorites</option>
+          </select>
+          <select id="assetInfluencerFilter" class="field">
+            <option value="all">All creators</option>
+            <option value="Gianna">Gianna</option>
+            <option value="Fiona">Fiona</option>
+            <option value="Cressida">Cressida</option>
+          </select>
+          <select id="platformFilter" class="field">
+            <option value="all">All platforms</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Fanvue">Fanvue</option>
+            <option value="TikTok">TikTok</option>
+            <option value="X">X</option>
+          </select>
+          <button id="refreshAssets" class="muted-button" type="button">Scan Index</button>
+        </div>
+
+        <div class="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_160px_160px]">
+          <input id="assetTagFilter" class="field" list="assetTagOptions" placeholder="Filter by tag">
+          <datalist id="assetTagOptions"></datalist>
+          <select id="assetSortFilter" class="field">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+          <button id="clearAssetFilters" class="muted-button" type="button">Clear Filters</button>
+        </div>
+        <div id="tagQuickFilters" class="tag-filter-strip mt-4"></div>
+
+        <div class="media-toolbar mt-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="quickFavorites" class="chip" type="button">Starred</button>
+            <select id="layoutMode" class="field compact-field">
+              <option value="grid">Grid</option>
+              <option value="masonry">Masonry</option>
+            </select>
+          </div>
+          <div id="bulkBar" class="bulk-bar">
+            <span id="bulkCount">0 selected</span>
+            <input id="bulkTags" class="field compact-field" placeholder="Add tags">
+            <select id="bulkStatus" class="field compact-field">
+              <option value="">Status</option>
+              <option value="raw">Raw</option>
+              <option value="selected">Selected</option>
+              <option value="edited">Edited</option>
+              <option value="exported">Exported</option>
+              <option value="posted">Posted</option>
+              <option value="archived">Archived</option>
+            </select>
+            <select id="bulkInfluencer" class="field compact-field">
+              <option value="">Assign</option>
+              <option value="Gianna">Gianna</option>
+              <option value="Fiona">Fiona</option>
+              <option value="Cressida">Cressida</option>
+            </select>
+            <select id="bulkMoveFolder" class="field compact-field">
+              <option value="">Move</option>
+              <option value="images">Images</option>
+              <option value="videos">Videos</option>
+              <option value="reels">Reels</option>
+              <option value="references">References</option>
+              <option value="exports">Exports</option>
+            </select>
+            <select id="bulkPlatform" class="field compact-field">
+              <option value="">Platform</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Fanvue">Fanvue</option>
+              <option value="TikTok">TikTok</option>
+              <option value="X">X</option>
+            </select>
+            <button id="applyBulkAction" class="muted-button" type="button">Apply</button>
+            <button id="exportBulkAction" class="muted-button" type="button">Exported</button>
+            <button id="archiveBulkAction" class="muted-button" type="button">Archive</button>
+          </div>
+        </div>
+        <div id="assetGrid" class="media-timeline mt-5"></div>
+        <div class="mt-5 flex items-center justify-between gap-3">
+          <p id="assetRange" class="text-xs text-zinc-500"></p>
+          <button id="loadMoreAssets" class="muted-button" type="button">Load More</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <aside id="metadataPanel" class="metadata-panel" aria-hidden="true">
+    <div class="metadata-panel-backdrop" data-close-panel></div>
+    <section class="metadata-panel-content">
+      <div class="panel-head">
+        <div class="min-w-0">
+          <p class="eyebrow">Metadata</p>
+          <h3 id="panelTitle" class="panel-title truncate">Asset</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="previewAssetButton" class="muted-button" type="button">Preview</button>
+          <button class="muted-button" type="button" data-close-panel>Close</button>
+        </div>
+      </div>
+      <div id="panelPreview" class="mt-5"></div>
+      <div id="panelFacts" class="mt-5 grid gap-3"></div>
+      <div id="panelPrompt" class="mt-5"></div>
+      <div id="panelExports" class="mt-5"></div>
+      <form id="metadataForm" class="mt-5 grid gap-3">
+        <select name="prompt_id" class="field">
+          <option value="">No linked prompt</option>
+        </select>
+        <select name="influencer" class="field">
+          <option>Gianna</option>
+          <option>Fiona</option>
+          <option>Cressida</option>
+        </select>
+        <input name="generation_model" class="field" placeholder="Generation model, e.g. SDXL, Midjourney, Flux">
+        <select name="status" class="field">
+          <option value="raw">Raw</option>
+          <option value="selected">Selected</option>
+          <option value="edited">Edited</option>
+          <option value="exported">Exported</option>
+          <option value="posted">Posted</option>
+          <option value="archived">Archived</option>
+        </select>
+        <div id="suggestedTags" class="suggested-tags"></div>
+        <input name="tags" class="field" placeholder="Tags, comma separated">
+        <textarea name="notes" class="field min-h-[120px] resize-y" placeholder="Notes"></textarea>
+        <input name="export_platforms" class="field" placeholder="Export platforms, comma separated">
+        <label class="setting-row cursor-pointer">
+          <span>Favorite</span>
+          <input name="favorite" type="checkbox" class="h-4 w-4 accent-zinc-400">
+        </label>
+        <div class="flex items-center justify-between gap-3">
+          <p id="metadataStatus" class="text-xs text-zinc-500"></p>
+          <button class="muted-button" type="submit">Save Metadata</button>
+        </div>
+      </form>
+    </section>
+  </aside>
+
+  <aside id="assetPreviewModal" class="asset-preview-modal" aria-hidden="true">
+    <div class="asset-preview-backdrop" data-close-preview></div>
+    <section class="asset-preview-content">
+      <div class="panel-head">
+        <div class="min-w-0">
+          <p class="eyebrow">Asset Preview</p>
+          <h3 id="previewModalTitle" class="panel-title truncate">Preview</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="previewPrev" class="muted-button icon-button" type="button" aria-label="Previous asset">&lsaquo;</button>
+          <button id="previewNext" class="muted-button icon-button" type="button" aria-label="Next asset">&rsaquo;</button>
+          <button id="previewZoomOut" class="muted-button icon-button" type="button" aria-label="Zoom out">-</button>
+          <button id="previewZoomReset" class="muted-button icon-button" type="button" aria-label="Reset zoom">1x</button>
+          <button id="previewZoomIn" class="muted-button icon-button" type="button" aria-label="Zoom in">+</button>
+          <button class="muted-button" type="button" data-close-preview>Close</button>
+        </div>
+      </div>
+      <div class="asset-preview-shell">
+        <div id="previewModalStage" class="asset-preview-stage"></div>
+        <aside id="previewModalDetails" class="asset-preview-details"></aside>
+      </div>
+      <div class="mobile-preview-toolbar">
+        <button id="previewMobilePrev" type="button">Prev</button>
+        <button id="previewMobileDetails" type="button">Details</button>
+        <button id="previewMobileCopy" type="button">Copy Path</button>
+        <button id="previewMobileNext" type="button">Next</button>
+        <button type="button" data-close-preview>Close</button>
+      </div>
+    </section>
+  </aside>
+  <div id="assetDragOverlay" class="asset-drag-overlay" aria-hidden="true">
+    <div>
+      <span>Drop Media</span>
+      <strong>Add assets to this workspace</strong>
+    </div>
+  </div>
+
+  <script src="/static/media_pipeline.js"></script>
+  <script>
+    if (!window.CreatorMediaPipelineV1) {
+    const slug = window.location.pathname.split('/').filter(Boolean)[1];
+    const state = {
+      items: [],
+      total: 0,
+      offset: 0,
+      limit: 80,
+      search: '',
+      type: 'all',
+      folder: 'all',
+      status: 'all',
+      favorites: false,
+      selected: null,
+      prompts: [],
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character]));
+    }
+
+    async function getJson(url, options) {
+      const response = await fetch(url, options);
+      if (!response.ok) throw new Error(await response.text());
+      return response.json();
+    }
+
+    function formatDate(value) {
+      if (!value) return 'Unknown';
+      return new Date(value).toLocaleDateString([], { year: 'numeric', month: 'short', day: '2-digit' });
+    }
+
+    function formatBytes(value) {
+      const bytes = Number(value || 0);
+      if (!bytes) return '0 B';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+      return `${(bytes / Math.pow(1024, index)).toFixed(index ? 1 : 0)} ${units[index]}`;
+    }
+
+    function formatDimensions(dimensions) {
+      if (!dimensions || !dimensions.width || !dimensions.height) return 'Unknown';
+      return `${dimensions.width} x ${dimensions.height}`;
+    }
+
+    function titleCase(value) {
+      return String(value || '').replace(/[_-]+/g, ' ').replace(/\b\w/g, character => character.toUpperCase());
+    }
+
+    function metric(label, value) {
+      return `<article class="rounded-3xl border border-white/10 bg-black/20 p-4"><span class="block text-[11px] uppercase tracking-[0.18em] text-zinc-500">${escapeHtml(label)}</span><strong class="mt-3 block text-2xl font-semibold text-zinc-100">${escapeHtml(value)}</strong></article>`;
+    }
+
+    function assetPreview(asset, large = false) {
+      if (asset.file_type === 'image' && asset.preview_url) {
+        return `<img class="asset-browser-media" src="${escapeHtml(asset.preview_url)}" alt="${escapeHtml(asset.filename)}" loading="lazy">`;
+      }
+      if (asset.file_type === 'video' && asset.preview_url) {
+        return `<video class="asset-browser-media" src="${escapeHtml(asset.preview_url)}" ${large ? 'controls' : 'muted'} playsinline preload="metadata"></video>`;
+      }
+      return `<div class="asset-browser-fallback">${escapeHtml(asset.extension.replace('.', '').toUpperCase() || 'ASSET')}</div>`;
+    }
+
+    function statusBadge(status) {
+      const normalized = status || 'raw';
+      return `<span class="metadata-status status-${escapeHtml(normalized)}">${escapeHtml(normalized)}</span>`;
+    }
+
+    function promptPreviewBlock(asset) {
+      if (!asset.prompt) {
+        return `<article class="prompt-memory-card is-empty"><span>No linked prompt</span><p>Attach a saved prompt to connect this asset to generation memory.</p></article>`;
+      }
+      return `<article class="prompt-memory-card">
+        <span>${escapeHtml(asset.prompt.category || 'prompt')}</span>
+        <strong>${escapeHtml(asset.prompt.title || 'Linked Prompt')}</strong>
+        <p>${escapeHtml(asset.prompt.preview || '')}</p>
+      </article>`;
+    }
+
+    function metadataTags(tags) {
+      return tags && tags.length
+        ? tags.slice(0, 4).map(tag => `<span>${escapeHtml(tag)}</span>`).join('')
+        : '<span>untagged</span>';
+    }
+
+    function metadataLine(label, value) {
+      return `<div class="setting-row"><span>${escapeHtml(label)}</span><strong class="truncate">${escapeHtml(value || 'None')}</strong></div>`;
+    }
+
+    function renderSuggestedTags(asset) {
+      const currentTags = new Set(asset.metadata.tags || []);
+      const tags = (asset.suggested_tags || []).filter(tag => !currentTags.has(tag));
+      document.getElementById('suggestedTags').innerHTML = tags.length
+        ? `<span>Suggested tags</span><div>${tags.map(tag => `<button class="chip" type="button" data-suggested-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`).join('')}</div>`
+        : '<span>Suggested tags</span><p>No new suggestions.</p>';
+    }
+
+    function assetCard(asset) {
+      return `<article class="asset-browser-card" data-asset-id="${escapeHtml(asset.id)}">
+        <div class="asset-browser-preview">${assetPreview(asset)}</div>
+        <div class="mt-4 flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h3 class="truncate text-sm font-semibold text-zinc-100">${escapeHtml(asset.filename)}</h3>
+            <p class="mt-1 text-xs text-zinc-500">${escapeHtml(formatDate(asset.created_date))} &middot; ${escapeHtml(asset.file_type)} &middot; ${escapeHtml(asset.asset_group || 'assets')}</p>
+          </div>
+          <span class="favorite-mark ${asset.metadata.favorite ? 'is-favorite' : ''}">${asset.metadata.favorite ? 'Fav' : ''}</span>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] text-zinc-500">${statusBadge(asset.metadata.status)}${metadataTags(asset.metadata.tags)}</div>
+        ${asset.prompt ? `<p class="mt-3 line-clamp-2 text-xs leading-5 text-zinc-400">${escapeHtml(asset.prompt.title)} · ${escapeHtml(asset.prompt.preview)}</p>` : ''}
+      </article>`;
+    }
+
+    function renderGrid() {
+      document.getElementById('assetGrid').innerHTML = state.items.length
+        ? state.items.map(assetCard).join('')
+        : `<div class="empty-card sm:col-span-2 xl:col-span-3 2xl:col-span-4">No assets match the current filters.</div>`;
+      document.getElementById('assetRange').textContent = `${state.items.length} of ${state.total} shown`;
+      document.getElementById('loadMoreAssets').disabled = state.items.length >= state.total;
+    }
+
+    function renderMetrics(summary) {
+      document.getElementById('assetMetrics').innerHTML = [
+        metric('Assets', summary.total || 0),
+        metric('Raw', summary.raw || 0),
+        metric('Edited', summary.edited || 0),
+        metric('Exported', summary.exported || 0),
+      ].join('');
+    }
+
+    function queryString(offset = 0) {
+      const params = new URLSearchParams({
+        search: state.search,
+        type: state.type,
+        folder: state.folder,
+        status: state.status,
+        favorites: String(state.favorites),
+        limit: String(state.limit),
+        offset: String(offset),
+      });
+      return params.toString();
+    }
+
+    async function loadAssets({ append = false } = {}) {
+      const offset = append ? state.items.length : 0;
+      const data = await getJson(`/api/influencers/${slug}/assets?${queryString(offset)}`);
+      state.total = data.total;
+      state.offset = data.offset;
+      state.items = append ? [...state.items, ...data.items] : data.items;
+      renderMetrics(data.summary);
+      renderGrid();
+    }
+
+    function promptOptions(selectedId = '') {
+      return ['<option value="">No linked prompt</option>', ...state.prompts.map(prompt => `<option value="${escapeHtml(prompt.id)}" ${prompt.id === selectedId ? 'selected' : ''}>${escapeHtml(prompt.title)}</option>`)].join('');
+    }
+
+    function openPanel(asset) {
+      state.selected = asset;
+      document.getElementById('panelTitle').textContent = asset.filename;
+      document.getElementById('panelPreview').innerHTML = `<div class="asset-browser-preview is-large">${assetPreview(asset, true)}</div>`;
+      document.getElementById('panelFacts').innerHTML = [
+        metadataLine('Created', formatDate(asset.created_date)),
+        metadataLine('Dimensions', formatDimensions(asset.dimensions)),
+        metadataLine('File Size', formatBytes(asset.file_size)),
+        metadataLine('Type', asset.file_type),
+        metadataLine('Status', asset.metadata.status),
+        metadataLine('Influencer', asset.metadata.influencer || slug),
+        metadataLine('Model', asset.metadata.generation_model),
+        metadataLine('Platforms', asset.metadata.export_platforms.join(', ')),
+        metadataLine('Path', asset.path),
+      ].join('');
+      document.getElementById('panelPrompt').innerHTML = promptPreviewBlock(asset);
+      const form = document.getElementById('metadataForm');
+      form.elements.prompt_id.innerHTML = promptOptions(asset.metadata.prompt_id || asset.metadata.linked_prompt_id || '');
+      form.elements.influencer.value = asset.metadata.influencer || titleCase(slug);
+      form.elements.generation_model.value = asset.metadata.generation_model || '';
+      form.elements.status.value = asset.metadata.status || 'raw';
+      form.elements.tags.value = asset.metadata.tags.join(', ');
+      form.elements.notes.value = asset.metadata.notes || '';
+      form.elements.export_platforms.value = asset.metadata.export_platforms.join(', ');
+      form.elements.favorite.checked = !!asset.metadata.favorite;
+      renderSuggestedTags(asset);
+      document.getElementById('metadataStatus').textContent = '';
+      document.getElementById('metadataPanel').classList.add('is-open');
+      document.getElementById('metadataPanel').setAttribute('aria-hidden', 'false');
+    }
+
+    function closePanel() {
+      document.getElementById('metadataPanel').classList.remove('is-open');
+      document.getElementById('metadataPanel').setAttribute('aria-hidden', 'true');
+      state.selected = null;
+    }
+
+    function openPreviewModal(asset) {
+      if (!asset) return;
+      document.getElementById('previewModalTitle').textContent = asset.filename;
+      document.getElementById('previewModalStage').innerHTML = assetPreview(asset, true);
+      document.getElementById('assetPreviewModal').classList.add('is-open');
+      document.getElementById('assetPreviewModal').setAttribute('aria-hidden', 'false');
+    }
+
+    function closePreviewModal() {
+      document.getElementById('assetPreviewModal').classList.remove('is-open');
+      document.getElementById('assetPreviewModal').setAttribute('aria-hidden', 'true');
+      document.getElementById('previewModalStage').innerHTML = '';
+    }
+
+    async function uploadAssetFiles(files) {
+      const selectedFiles = [...files].filter(Boolean);
+      if (!selectedFiles.length) return;
+      const folder = document.getElementById('assetUploadFolder').value || 'images';
+      const status = document.getElementById('assetUploadStatus');
+      status.textContent = `Uploading ${selectedFiles.length} file${selectedFiles.length === 1 ? '' : 's'}...`;
+      for (const file of selectedFiles) {
+        const response = await fetch(`/api/influencers/${slug}/assets/upload?folder=${encodeURIComponent(folder)}&filename=${encodeURIComponent(file.name)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': file.type || 'application/octet-stream',
+            'x-filename': file.name,
+          },
+          body: file,
+        });
+        if (!response.ok) throw new Error(await response.text());
+      }
+      status.textContent = `Uploaded ${selectedFiles.length} file${selectedFiles.length === 1 ? '' : 's'} to ${folder}.`;
+      state.folder = folder;
+      document.getElementById('assetFolderFilter').value = folder;
+      await loadAssets();
+    }
+
+    async function hydrate() {
+      const [profile, prompts] = await Promise.all([
+        getJson(`/api/influencers/${slug}`),
+        getJson(`/api/influencers/${slug}/prompts`),
+      ]);
+      state.prompts = prompts.items;
+      document.title = `${profile.name} Assets | Creator OS`;
+      document.getElementById('pageTitle').textContent = `${profile.name} Asset Browser`;
+      document.getElementById('workspaceRoot').textContent = profile.root;
+      document.getElementById('workspaceLink').href = `/influencers/${profile.slug}`;
+      document.getElementById('workspaceLink').textContent = profile.name;
+      document.getElementById('settingsLink').href = `/influencers/${profile.slug}#settings`;
+      document.getElementById('pageGlow').style.background = `radial-gradient(circle at top left, rgba(32, 184, 216, 0.18), transparent 34rem), radial-gradient(circle at 85% 12%, rgba(${profile.theme.rgb}, 0.18), transparent 30rem), linear-gradient(135deg, #061535 0%, #0b2a61 48%, #123c82 100%)`;
+      await loadAssets();
+    }
+
+    let searchTimer;
+    document.getElementById('assetSearch').addEventListener('input', event => {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(async () => {
+        state.search = event.target.value;
+        await loadAssets();
+      }, 180);
+    });
+
+    document.getElementById('assetTypeFilter').addEventListener('change', async event => {
+      state.type = event.target.value;
+      await loadAssets();
+    });
+
+    document.getElementById('assetFolderFilter').addEventListener('change', async event => {
+      state.folder = event.target.value;
+      await loadAssets();
+    });
+
+    document.getElementById('statusFilter').addEventListener('change', async event => {
+      state.status = event.target.value;
+      await loadAssets();
+    });
+
+    document.getElementById('favoriteFilter').addEventListener('change', async event => {
+      state.favorites = event.target.value === 'true';
+      await loadAssets();
+    });
+
+    document.getElementById('refreshAssets').addEventListener('click', () => loadAssets());
+    document.getElementById('loadMoreAssets').addEventListener('click', () => loadAssets({ append: true }));
+
+    document.getElementById('assetUploadInput').addEventListener('change', event => {
+      uploadAssetFiles(event.target.files).catch(error => {
+        document.getElementById('assetUploadStatus').textContent = error.message;
+      });
+      event.target.value = '';
+    });
+
+    document.getElementById('assetDropzone').addEventListener('dragover', event => {
+      event.preventDefault();
+      event.currentTarget.classList.add('is-dragging');
+    });
+
+    document.getElementById('assetDropzone').addEventListener('dragleave', event => {
+      event.currentTarget.classList.remove('is-dragging');
+    });
+
+    document.getElementById('assetDropzone').addEventListener('drop', event => {
+      event.preventDefault();
+      event.currentTarget.classList.remove('is-dragging');
+      uploadAssetFiles(event.dataTransfer.files).catch(error => {
+        document.getElementById('assetUploadStatus').textContent = error.message;
+      });
+    });
+
+    document.getElementById('assetGrid').addEventListener('click', event => {
+      const card = event.target.closest('.asset-browser-card');
+      if (!card) return;
+      const asset = state.items.find(item => item.id === card.dataset.assetId);
+      if (asset) openPanel(asset);
+    });
+
+    document.getElementById('metadataPanel').addEventListener('click', event => {
+      if (event.target.closest('[data-close-panel]')) closePanel();
+    });
+
+    document.getElementById('previewAssetButton').addEventListener('click', () => openPreviewModal(state.selected));
+
+    document.getElementById('assetPreviewModal').addEventListener('click', event => {
+      if (event.target.closest('[data-close-preview]')) closePreviewModal();
+    });
+
+    document.getElementById('suggestedTags').addEventListener('click', event => {
+      const button = event.target.closest('[data-suggested-tag]');
+      if (!button) return;
+      const form = document.getElementById('metadataForm');
+      const tags = new Set(form.elements.tags.value.split(',').map(tag => tag.trim()).filter(Boolean));
+      tags.add(button.dataset.suggestedTag);
+      form.elements.tags.value = [...tags].join(', ');
+    });
+
+    document.getElementById('metadataForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!state.selected) return;
+      const form = event.currentTarget;
+      const payload = {
+        path: state.selected.path,
+        prompt_id: form.elements.prompt_id.value,
+        influencer: form.elements.influencer.value,
+        generation_model: form.elements.generation_model.value,
+        tags: form.elements.tags.value.split(',').map(tag => tag.trim()).filter(Boolean),
+        notes: form.elements.notes.value,
+        status: form.elements.status.value,
+        favorite: form.elements.favorite.checked,
+        export_platforms: form.elements.export_platforms.value.split(',').map(platform => platform.trim()).filter(Boolean),
+      };
+      document.getElementById('metadataStatus').textContent = 'Saving metadata...';
+      await getJson(`/api/influencers/${slug}/assets/metadata`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      document.getElementById('metadataStatus').textContent = 'Metadata saved.';
+      await loadAssets();
+      const updated = state.items.find(item => item.path === payload.path);
+      if (updated) openPanel(updated);
+    });
+
+    hydrate().catch(error => {
+      document.body.insertAdjacentHTML('beforeend', `<pre class="fixed bottom-4 left-4 right-4 rounded-2xl border border-red-900/40 bg-black p-4 text-xs text-red-200">${escapeHtml(error.message)}</pre>`);
+    });
+    }
+  </script>
+</body>
+</html>

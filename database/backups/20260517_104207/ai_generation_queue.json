@@ -1,0 +1,23 @@
+[
+  {
+    "id": "9e47f81fcf55412a9ee5198f22ccb2a3",
+    "influencer": "Gianna",
+    "model_id": "local-api-general",
+    "model_name": "Local API",
+    "provider": "Local API",
+    "capability": "image",
+    "prompt_id": "",
+    "prompt_text": "Create a luxury goth beach reel for Gianna",
+    "negative_prompt": "",
+    "workflow_stage": "prompting",
+    "priority": "normal",
+    "status": "queued",
+    "progress": 0,
+    "eta": "mock queue",
+    "output_asset_path": "",
+    "error": "",
+    "mock": true,
+    "created_at": "2026-05-13T11:07:54",
+    "updated_at": "2026-05-13T11:07:54"
+  }
+]

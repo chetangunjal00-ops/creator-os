@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Creator OS">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#31c8e8"/>
+      <stop offset="0.45" stop-color="#1f5fbf"/>
+      <stop offset="1" stop-color="#061535"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="142" y1="126" x2="370" y2="388" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#9edcff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="398" cy="104" r="58" fill="#7ce7ff" opacity="0.24"/>
+  <path d="M144 156c0-24.3 19.7-44 44-44h136c24.3 0 44 19.7 44 44v200c0 24.3-19.7 44-44 44H188c-24.3 0-44-19.7-44-44V156Z" fill="#03102d" opacity="0.62"/>
+  <path d="M176 184c0-19.9 16.1-36 36-36h88c19.9 0 36 16.1 36 36v144c0 19.9-16.1 36-36 36h-88c-19.9 0-36-16.1-36-36V184Z" fill="url(#panel)"/>
+  <path d="M211 215h90M211 256h90M211 297h54" stroke="#061535" stroke-width="22" stroke-linecap="round"/>
+</svg>

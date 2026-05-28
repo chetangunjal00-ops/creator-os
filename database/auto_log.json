@@ -1,0 +1,42 @@
+[
+  {
+    "name": "test_doc.txt",
+    "influencer": "unknown",
+    "status": "processed"
+  },
+  {
+    "name": "47342bf0-4a63-4e0d-acd6-b94bd2b03c2a.jpeg",
+    "influencer": "unknown",
+    "status": "processed"
+  },
+  {
+    "name": "47342bf0-4a63-4e0d-acd6-b94bd2b03c2a.jpeg",
+    "influencer": "unknown",
+    "status": "processed"
+  },
+  {
+    "name": "Gianna (1).jpeg",
+    "influencer": "gianna",
+    "status": "processed"
+  },
+  {
+    "name": "Gianna (2).jpg",
+    "influencer": "gianna",
+    "status": "processed"
+  },
+  {
+    "name": "sync_test.txt",
+    "influencer": "unknown",
+    "status": "processed"
+  },
+  {
+    "name": "sync_test_laptop.txt",
+    "influencer": "unknown",
+    "status": "processed"
+  },
+  {
+    "name": "Gianna (3).jpg",
+    "influencer": "gianna",
+    "status": "processed"
+  }
+]

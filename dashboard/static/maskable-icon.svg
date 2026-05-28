@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Creator OS">
+  <defs>
+    <radialGradient id="glow" cx="68%" cy="18%" r="80%">
+      <stop offset="0" stop-color="#7ce7ff"/>
+      <stop offset="0.35" stop-color="#1f5fbf"/>
+      <stop offset="1" stop-color="#061535"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <rect x="132" y="116" width="248" height="280" rx="62" fill="#041331" opacity="0.72"/>
+  <rect x="172" y="154" width="168" height="204" rx="38" fill="#f8fbff"/>
+  <path d="M211 214h90M211 256h90M211 298h54" stroke="#0b2a61" stroke-width="22" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,17 @@
+[
+  {
+    "task": "organize_prompt_library",
+    "priority": "high",
+    "status": "pending"
+  },
+  {
+    "task": "build_caption_templates",
+    "priority": "medium",
+    "status": "pending"
+  },
+  {
+    "task": "build_fanvue_prompt_sets",
+    "priority": "high",
+    "status": "pending"
+  }
+]

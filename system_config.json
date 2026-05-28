@@ -1,0 +1,14 @@
+{
+  "main_server": "laptop",
+  "worker_nodes": [
+    "desktop",
+    "family_system"
+  ],
+  "mobile_clients": [
+    "phone_1",
+    "phone_2"
+  ],
+  "storage_mode": "json",
+  "future_database": "sqlite",
+  "automation_mode": "semi_autonomous"
+}

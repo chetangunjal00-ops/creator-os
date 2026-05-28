@@ -1,0 +1,5 @@
+# This directory is a Syncthing folder marker.
+# Do not delete.
+
+folderID: prompts_master
+created: 2026-05-25T15:04:07+05:30

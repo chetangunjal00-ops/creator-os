@@ -1,0 +1,50 @@
+[
+  {
+    "id": 39054,
+    "influencer": "gianna",
+    "task": "Write elegant caption variations",
+    "priority": "high",
+    "status": "pending",
+    "created": "2026-05-28"
+  },
+  {
+    "id": 67539,
+    "influencer": "gianna",
+    "task": "Plan luxury mirror selfie shots",
+    "priority": "normal",
+    "status": "pending",
+    "created": "2026-05-28"
+  },
+  {
+    "id": 52048,
+    "influencer": "fiona",
+    "task": "Plan alternative fashion reel ideas",
+    "priority": "high",
+    "status": "pending",
+    "created": "2026-05-28"
+  },
+  {
+    "id": 76500,
+    "influencer": "fiona",
+    "task": "Create cyberpunk moodboard prompts",
+    "priority": "high",
+    "status": "pending",
+    "created": "2026-05-28"
+  },
+  {
+    "id": 83761,
+    "influencer": "cressida",
+    "task": "Create gym progression prompts",
+    "priority": "normal",
+    "status": "pending",
+    "created": "2026-05-28"
+  },
+  {
+    "id": 84656,
+    "influencer": "cressida",
+    "task": "Generate discipline quote carousel",
+    "priority": "normal",
+    "status": "pending",
+    "created": "2026-05-28"
+  }
+]

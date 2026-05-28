@@ -1,0 +1,19 @@
+[
+  {
+    "id": 1,
+    "influencer": "gianna",
+    "prompt": "luxury fashion portrait in golden hour lighting"
+  },
+  {
+    "id": 213018,
+    "influencer": "gianna",
+    "prompt": "cinematic luxury fashion portrait",
+    "status": "queued"
+  },
+  {
+    "id": 920192,
+    "influencer": "gianna",
+    "prompt": "cinematic luxury fashion portrait",
+    "status": "queued"
+  }
+]

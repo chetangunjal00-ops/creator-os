@@ -1,0 +1,58 @@
+{
+  "captions": [
+    {
+      "id": "short_motivation",
+      "type": "short",
+      "category": "fitness",
+      "influencer": "gianna",
+      "text": "Rise above the ordinary 💪✨",
+      "hashtags": ["fitness", "motivation", "strength"],
+      "emojis": ["💪", "✨", "🔥"],
+      "created_at": "2026-05-11T00:00:00Z"
+    },
+    {
+      "id": "cta_transformation",
+      "type": "cta",
+      "category": "fitness",
+      "influencer": "gianna",
+      "text": "Ready to transform your body and mind? Link in bio for my 30-day challenge 🔥💪",
+      "hashtags": ["fitnessjourney", "transformation", "workout"],
+      "emojis": ["🔥", "💪", "💯"],
+      "created_at": "2026-05-11T00:00:00Z"
+    },
+    {
+      "id": "affiliate_supplements",
+      "type": "affiliate",
+      "category": "fitness",
+      "influencer": "gianna",
+      "text": "Fuel your gains with premium supplements! Use code GIANNA15 for 15% off 💊💪",
+      "hashtags": ["supplements", "fitness", "protein"],
+      "emojis": ["💊", "💪", "🔥"],
+      "created_at": "2026-05-11T00:00:00Z"
+    },
+    {
+      "id": "reel_dance",
+      "type": "reel",
+      "category": "beauty",
+      "influencer": "fiona",
+      "text": "When the music hits just right 💃✨ #DanceWithMe",
+      "hashtags": ["dance", "beauty", "lifestyle"],
+      "emojis": ["💃", "✨", "🎶"],
+      "created_at": "2026-05-11T00:00:00Z"
+    },
+    {
+      "id": "tiktok_trend",
+      "type": "tiktok",
+      "category": "fashion",
+      "influencer": "cressida",
+      "text": "Embracing the darkness in style 🌙🖤 #GothVibes",
+      "hashtags": ["goth", "fashion", "alternative"],
+      "emojis": ["🌙", "🖤", "💀"],
+      "created_at": "2026-05-11T00:00:00Z"
+    }
+  ],
+  "types": ["short", "cta", "affiliate", "reel", "tiktok"],
+  "categories": ["fitness", "luxury", "goth", "beauty", "fashion"],
+  "influencers": ["gianna", "fiona", "cressida"],
+  "emoji_styles": ["minimal", "playful", "dramatic", "luxury", "edgy"]
+}
